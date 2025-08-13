@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="../static/conexion.css">
+</head>
+<body>
+<div class="card-container">
+        <div class="card">
+            <div class="card-front">
+                <div class="form-header">
+                    <a><h1 class="card-title">Connexion</h1></a>
+                    <div class="already-member">vous avez un compte? <a href="#" onclick="toggleCard()">connexion</a></div>
+                </div>
+                <div class="steps-progress">
+                    <div class="step active">
+                        <div class="circle">°</div>
+                        <span>sécurisé</span>
+                    </div>
+                    <div class="step">
+                        <div class="circle">°</div>
+                        <span>fiable</span>
+                    </div>
+                    <div class="step">
+                        <div class="circle">°</div>
+                        <span>rapide</span>
+                    </div>
+                </div>
+                <form class="register-form">
+                    <h2 class="form-section-title">INSCRIPTION</h2>
+                    <div class="form-row name-row">
+                        <div class="form-group last-name">
+                            <label for="last_name">Nom</label>
+                            <input type="text" id="full-name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-row name-row">
+                            <label for="first_name">Prenoms</label><br>
+                            <div class="form-group last-name">
+                                <input type="text" id="first_name" placeholder="votre prenom">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">email</label>
+                            <input type="text" id="email" placeholder="votremail@gmail.com">
+                        </div>
+                    </div>
+                    <div class="form-row two-columns">
+                        <div class="form-group">
+                            <label for="income-source">Source de revenue</label>
+                            <select id="income-source">
+                                <option value="salary">- Salarié -</option>
+                                <option value="retired">- retraité -</option>
+                                <option value="student">- etudiant -</option>
+                                <option value="">- Sans emploi -</option>
+                                <option value="independant">- independant -</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cnib">cnib</label>
+                            <input type="text" id="cnib" placeholder="B00000000" maxlength="9">
+                        </div>
+                    </div>
+                    <div class="form-row two-columns">
+                        <div class="form-group">
+                            <label for="date-of-birth">Date de naissance</label>
+                            <input type="text" id="date-of-birth" placeholder="MM/DD/YY" onfocus="(this.type='date')" onblur="(this.type='text')">
+                        </div>
+                        <div class="form-group gender-group">
+                            <label>Genre</label>
+                            <div class="gender-options">
+                                <label class="radio-label"><input type="radio" name="gender" value="male"> Homme</label>
+                                <label class="radio-label"><input type="radio" name="gender" value="female"> Femme</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Définissez un mot de passe</label>
+                            <input type="password" id="password" placeholder="mot de passe"></input>
+                        </div>
+                    </div>
+                    <h2 class="form-section-title">Définissez un code de transaction</h2>
+                    <div class="education-block">
+                        <div class="form-row three-columns">
+                            <div class="form-group">
+                                <label for="code-1">code</label>
+                                <input type="number" id="code-1" placeholder="1234">
+                            </div>
+                            <div class="form-group">
+                                <label for="code-2">Confirmation du code</label>
+                                <input type="number" id="code-2" placeholder="1234">
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save-continue">S'inscrire</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-back">
+                <h1 class="card-title">Connexion</h1>
+                <form>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-cnib">cnib</label>
+                        <input type="text" id="login-cnib" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Mot de passe</label>
+                        <input type="password" id="login-password" placeholder="Mot de passe" required>
+                    </div>
+                    <button type="submit" class="btn">Se connecter</button>
+                    <a href="#" class="switch-form" onclick="toggleCard()">Créer un compte</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleCard() {
+            document.querySelector('.card').classList.toggle('is-flipped');
+        }
+    </script>
+</body>
+</html>

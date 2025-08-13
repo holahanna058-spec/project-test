@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block title %}Acceuil{% endblock %}
+
+{% block content %}
+    <div id="down">
+    <div id="left">
+        <h1>Déposer de l'argent</h1>
+        <section class="box">
+            <div id="solde">
+                <span id="text-1">Money Xchange</span>
+                <p id="text-2">votre solde</p>
+                <p id="text-3">{{ balance }} cfa</p>
+                <p id="text-3">N° ACC******</p>
+            </div>
+        </section>
+        <section class="box">
+            <div id="box-text">
+                <section>Transaction récentes</section>
+                <section>Voir tout </section>
+            </div>
+        </section>
+        <section class="box">
+            <div id="box-container"> <br><br>
+                <hr class="nav-item-divider">
+                <p><strong>datetime</strong></p><br><br>
+                <div class="history-box">
+                    <div id="display">
+                        <img src="https://cdn-icons-png.flaticon.com/128/6941/6941884.png" alt="" >
+                       <span> <span> transféré à </span><br>
+                        <span >platon</span> </span>
+                    </div>
+
+                    <div>
+                        <span id="green"> 50000</span>
+                    </div>
+               </div>
+                <div class="history-box" style="display:none">
+                    <div id="display" style="display:none">
+                        <img src="https://cdn-icons-png.flaticon.com/128/10486/10486521.png" alt="" >
+                       <span> <span> recu de  </span><br>
+                        <span >socrate</span> </span>
+                    </div>
+                    <div>
+                        <span id="green"> 50000</span>
+                    </div>
+               </div>
+            </div>
+        </section>
+    </div>
+    <div id="right">
+
+    </div>
+    </div>
+
+{% endblock %}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>layout</title>
+    <link rel="stylesheet" href="../static/layout.css">
+</head>
+<body>
+<div id="main-container">
+    <div class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+        <span>Menu</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <ul>
+      <li class="nav-item active">
+        <a href="#">
+            <img src="https://cdn-icons-png.flaticon.com/128/2549/2549900.png" class="icon" alt="">
+          <span>Acceuil</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a href="#">
+            <img src="https://cdn-icons-png.flaticon.com/128/482/482506.png" class="icon" alt="">
+          <span>depot</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#">
+            <img src="https://cdn-icons-png.flaticon.com/128/12748/12748547.png" class="icon" alt="">
+            <span>transfert</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#">
+            <img src="https://cdn-icons-png.flaticon.com/128/736/736948.png" class="icon" alt="">
+            <span>retrait</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#">
+            <img src="https://cdn-icons-png.flaticon.com/128/3503/3503786.png" class="icon" alt="">
+          <span>historique</span>
+        </a>
+      </li>
+      <li class="nav-item-divider"></li>
+      <li class="nav-item">
+        <a href="#">
+             <img src="https://cdn-icons-png.flaticon.com/128/2099/2099058.png" class="icon" alt="">
+          <span>parametre</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#">
+             <img src="https://cdn-icons-png.flaticon.com/128/2099/2099058.png" class="icon" alt="">
+          <span>Youth academy</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+   </div>
+<div class="side1">
+<header>
+<div id="up-body">
+    <div>
+        <img src="https://cdn-icons-png.flaticon.com/128/1790/1790169.png" id =logo alt="">
+        <h2 id="typewritter"> MONEY Xchange</h2><br>
+    </div>
+    <div id="first">
+        <div id="account">
+                <div><span><a href="https://www.flaticon.com/free-icons/user" title="user icons">
+                <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Icône utilisateur" id="img-account">
+                 </a></span></div>
+                <div><span> {{l_name}}</span>
+                <p>{{f_name}}</p></div>
+        </div>
+        <div class="info" id="ifo"> <a href="" class="info">infos</a></div>
+    </div>
+</div>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="divider"></div>
+      <div class="footer-logo">
+        <p class="logo-name">MONEY</p>
+        <p class="logo-tagline">Xchange</p>
+      </div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="footer-links">
+      <div class="links-group">
+        <h4>POLITIQUE DE CONFIDENTIALITE</h4>
+        <h4>TERMES & CONDITIONS</h4>
+        <h4>A PROPOS</h4>
+      </div>
+      <div class="social-icons">
+
+
+        <a href="#" aria-label="money x-change">
+          <img src="https://cdn-icons-png.flaticon.com/128/1790/1790169.png" id="logo" alt="">
+        </a>
+      </div>
+      <div class="links-group">
+        <h4>UTILISATION DE COOKIES</h4>
+        <h4>PROTECTION DE VOS DONNEES</h4>
+        <h4>CONTACT</h4>
+      </div>
+    </div>
+
+    <div class="newsletter-section">
+      <p class="newsletter-title">COURRIER SEMESTRIEL</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="NAME@EMAIL.COM" class="newsletter-input" />
+        <button class="newsletter-subscribe">JE M'ABONNES</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">© 2017 | WHY LOCOMOTIVE?</p>
+    </div>
+  </div>
+</footer>
+</div>
+</div>
+</body>
+</html>
