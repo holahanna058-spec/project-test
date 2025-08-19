@@ -7,7 +7,7 @@
     justify-content: space-between;
     padding: 10px;
     margin-left: 7px ;
-    background-color: beige;
+    background-color: feac73;
     border: #f8f8d9 1px;
 }
 .logo{
@@ -15,12 +15,16 @@
     height: 51px;
     margin: 20px;
 }
-
+main{
+    background-image: url("images/Photopx.png")
+    background-repeat: no-repeat;
+    background-size: cover;
+}
 #first{
     display:flex;
     justify-content: space-between;
     background-color: whitesmoke;
-    width: 500px;
+    width: 400px;
     height: 70px;
     margin:5px 10px;
     padding: 20px;
@@ -42,10 +46,12 @@
     color: black;
     padding: 5px;
     height: 17px;
-    border-radius:5px;
+    border-radius:10px;
     opacity:0.7;
 }
-
+div.info{
+    margin-right: 50px;
+}
 
 .info:hover{
     opacity:0.9;
@@ -67,12 +73,15 @@
     font-size: 25px;
     margin-bottom: 20px;
 }
-#text-3{
+.text-3{
     text-align: left;
     font-size: 20px;
     margin-bottom: 15px;
 }
-/* Variables pour les couleurs et les polices */
+.green{
+    color: #f8961e;
+ }
+/* style du footer */
 :root {
   --text-color-primary: #333;
   --text-color-secondary: #666;
@@ -246,14 +255,14 @@
 main {
     flex-grow: 1;
 }
-/* Variables pour les couleurs */
+/* style du sidebar */
 :root {
-  --primary-color: beige; /* Une couleur verte pour l'exemple */
+  --primary-color: fca76c; /* Une couleur verte pour l'exemple */
   --secondary-color: #f0f4f7; /* Gris clair pour le fond */
   --text-color: #6c757d; /* Gris pour le texte */
   --active-text-color: #000; /* Noir pour le texte actif */
   --active-bg-color: #e0e8ed; /* Gris plus foncé pour le fond actif */
-  --divider-color: beige; /* Couleur pour la ligne de séparation */
+  --divider-color: #f8961e; /* Couleur pour la ligne de séparation */
   --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 .side1{
@@ -285,7 +294,7 @@ main {
 }
 
 .logo img {
-  width: 30px; /* Taille de votre logo */
+  width: 30px;
   animation: float 2s ease-in-out infinite;
   margin-right: 10px;
 
@@ -315,12 +324,15 @@ main {
 }
 
 .nav-item a:hover {
-  background-color: #fdfdc7;
+  background-color: #feac73;
   color: var(--active-text-color);
 }
-
+header{
+background-color: #feac73;
+opacity: 0.8;
+}
 .nav-item.active a {
-  background-color: #ffffc7;
+  background-color: #feac73;
   color: var(--active-text-color);
   border-radius: 10px;
   position: relative;
@@ -348,7 +360,11 @@ main {
   background-color: var(--divider-color);
   margin: 20px 20px 10px 20px;
 }
-
+.nav-item-divider-main {
+  height: 3px;
+  background-color: var(--divider-color);
+  margin: 0px 20px 5px 20px;
+}
 .nav-item img {
   width: 30px;
   height: 30px;
@@ -367,11 +383,9 @@ main {
     display:flex;
 }
 #left{
-    background-color: #6c757d;
     width: 60%;
 }
 #right{
-    background-color: grey;
     width: 40%;
 
 }
@@ -385,12 +399,12 @@ main {
     border-radius: 25px;
     font-size: 20px;
 }
-#box-text section:hover{
-        background-color: beige;
+.sec:hover{
+        background-color: #feac73;
 
 }
-#box-text section:active{
-        background-color: beige;
+.sec.active{
+        background-color: #feac73;
 
 }
 .history-box{
@@ -400,10 +414,10 @@ main {
     background-color: #f0f4f7;
 }
 
-#display{
+.display{
     display: flex;
 }
-#display img{
+.display img{
     width: 40px;
     height:40px;
 }

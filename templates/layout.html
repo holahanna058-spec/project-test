@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>layout</title>
+    <title></title>
     <link rel="stylesheet" href="../static/layout.css">
+    {% block head %}{% endblock %}
 </head>
 <body>
 <div id="main-container">
@@ -16,32 +17,32 @@
   <nav class="sidebar-nav">
     <ul>
       <li class="nav-item active">
-        <a href="#">
+        <a href="{{ url_for('auth.home') }}">
             <img src="https://cdn-icons-png.flaticon.com/128/2549/2549900.png" class="icon" alt="">
           <span>Acceuil</span>
         </a>
       </li>
 
       <li class="nav-item">
-        <a href="#">
+        <a href="{{ url_for('transactions.deposit') }}">
             <img src="https://cdn-icons-png.flaticon.com/128/482/482506.png" class="icon" alt="">
           <span>depot</span>
         </a>
       </li>
       <li class="nav-item">
-        <a href="#">
+        <a href="{{ url_for('transactions.transfert') }}">
             <img src="https://cdn-icons-png.flaticon.com/128/12748/12748547.png" class="icon" alt="">
             <span>transfert</span>
         </a>
       </li>
       <li class="nav-item">
-        <a href="#">
+        <a href="{{ url_for('transactions.withdraw') }}">
             <img src="https://cdn-icons-png.flaticon.com/128/736/736948.png" class="icon" alt="">
             <span>retrait</span>
         </a>
       </li>
       <li class="nav-item">
-        <a href="#">
+        <a href="{{ url_for('auth.home') }}#voir-tout">
             <img src="https://cdn-icons-png.flaticon.com/128/3503/3503786.png" class="icon" alt="">
           <span>historique</span>
         </a>
@@ -56,7 +57,7 @@
       <li class="nav-item">
         <a href="#">
              <img src="https://cdn-icons-png.flaticon.com/128/2099/2099058.png" class="icon" alt="">
-          <span>Youth academy</span>
+          <span>Autres</span>
         </a>
       </li>
     </ul>
@@ -74,8 +75,8 @@
                         <div><span><a href="https://www.flaticon.com/free-icons/user" title="user icons">
                         <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Icône utilisateur" id="img-account">
                          </a></span></div>
-                        <div><span> {{l_name}}</span>
-                        <p>{{f_name}}</p></div>
+                        <div><span> {{client.first_name}}</span>
+                        <p>{{client.last_name}}</p></div>
                 </div>
                 <div class="info" id="ifo"> <a href="" class="info">infos</a></div>
             </div>

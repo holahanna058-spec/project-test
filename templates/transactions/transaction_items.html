@@ -1,0 +1,22 @@
+<hr class="nav-item-divider-main">
+<p><strong>{{ transaction.time.strftime('%d/%m/%Y %H:%M') }}</strong></p><br><br>
+<div class="history-box">
+    <div class="display">
+        {% if transaction.sender_account_number == account.account_number %}
+            <img src="https://cdn-icons-png.flaticon.com/128/6941/6941884.png" alt="">
+            <span>
+                <span>Transféré à</span><br>
+                <span>{{ transaction.receiver_account_number }}</span>
+            </span>
+        {% else %}
+            <img src="https://cdn-icons-png.flaticon.com/128/10486/10486521.png" alt="">
+            <span>
+                <span>Reçu de</span><br>
+                <span>{{ transaction.sender_account_number }}</span>
+            </span>
+        {% endif %}
+    </div>
+    <div>
+        <span class="green">{{ transaction.amount }} CFA</span>
+    </div>
+</div>

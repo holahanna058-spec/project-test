@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>success</title>
+    <link rel="stylesheet" href="../../static/static-auth/conexion.css">
+</head>
+<body id="body-login">
+<div class="card-container">
+        <div class="card">
+            <div class="card-front">
+                <h2 class="green">connexion reussie </h2>
+                <h3>Bienvenue à MONEY Xchange {{client.first_name}} !</h3>
+                <p>Votre Numéro De Compte:<strong> {{account_number}}</strong></p>
+                <a href="{{ url_for('auth.home') }}" class="a"> <span id="acceuil">Acceuil</span></a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
