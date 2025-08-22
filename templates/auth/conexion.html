@@ -7,11 +7,11 @@
 </head>
 <body id="body-login">
 <div class="card-container">
-        <div class="card">
+        <div class="card {{ 'is-flipped' if flip else '' }}">
             <div class="card-front">
                 <div class="form-header">
-                    <a href="#" onclick="toggleCard()"><h1 class="card-title">Connexion</h1></a>
-                    <div class="already-member">vous avez un compte? <a href="#" onclick="toggleCard()">connexion</a></div>
+                    <a href="#" onclick="toggleCard()" class="none"><h1 class="btn-save-continue2">Connexion</h1></a>
+                    <div class="already-member">←vous avez un compte? <a href="#" onclick="toggleCard()">connexion</a></div>
                 </div>
                 <div class="steps-progress">
                     <div class="step active">
@@ -106,7 +106,7 @@
             </div>
 
             <div class="card-back">
-                <a href="#" class="switch-form" onclick="toggleCard()">Créer un compte</a>
+                <a href="#" class="btn-save-continue3" onclick="toggleCard()">Créer un compte</a>
                 <h1 class="card-title">Connexion</h1>
                 <form action="{{ url_for('auth.conexion') }}" method="POST">
                     <div class="form-group">
@@ -115,22 +115,22 @@
                     </div>
                     <div class="form-group">
                         <label for="login-cnib">cnib</label>
-                        <input type="text" id="login-cnib" name="login_cnib" placeholder="Email" required>
+                        <input type="text" id="login-cnib" name="login_cnib" placeholder="B00000000" required>
                     </div>
                     <div class="form-group">
                         <label for="login_account_number">Le Numero Du Compte:</label>
                         <input type="text" id="login_account_number" name="login_account_number" placeholder="ACC000000" required>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" id="passwd">
                         <label for="login-password">Mot de passe</label>
                         <input type="password" id="login-password" name="login_password" placeholder="Mot de passe" required>
                     </div>
                     <p>{{message}}</p>
-                    <button type="submit" class="btn">Se connecter</button>
+                    <button type="submit" class="btn-save-continue">Se connecter</button>
                 </form>
             </div>
         </div>
-    </div>
+</div>
     <script>
         function toggleCard() {
             document.querySelector('.card').classList.toggle('is-flipped');

@@ -1,5 +1,5 @@
-from flask import request, render_template, Blueprint, session, redirect, url_for
-from models import Client, Account, Transaction
+from flask import request, render_template, Blueprint, session
+from models import Client, Account
 from ext import db
 from datetime import datetime
 
@@ -8,20 +8,20 @@ auth_bp = Blueprint('auth', __name__)
 def inscription():
     if request.method == 'POST':
         try:
-            first_name=request.form['first_name']
-            last_name=request.form['last_name']
-            email=request.form['email']
-            gender=request.form['gender']
-            birthdate_str = request.form['birthdate']
-            cnib=request.form['cnib']
-            password=request.form['password']
-            income_source = request.form['income_source']
-            code1=int(request.form['code1'])
-            code2=int(request.form['code2'])
+            first_name=request.form.get('first_name').strip()
+            last_name=request.form.get('last_name').strip()
+            email=request.form.get('email').strip()
+            gender=request.form.get('gender')
+            birthdate_str = request.form.get('birthdate')
+            cnib=request.form.get('cnib').strip()
+            password=request.form.get('password')
+            income_source = request.form.get('income_source')
+            code1=int(request.form.get('code1'))
+            code2=int(request.form.get('code2'))
             new_client= None
             if code1 != code2:
                 message = "Les codes de transaction ne correspondent pas."
-                return render_template('auth/conexion.html', message=message)
+                return render_template('auth/conexion.html', message=message, flip=False)
             try:
                 if birthdate_str:
                     # Le format HTML date est YYYY-MM-DD
@@ -30,7 +30,7 @@ def inscription():
                     raise ValueError("Date de naissance manquante")
             except ValueError as e:
                 message = "Format de date de naissance invalide. Utilisez le format YYYY-MM-DD."
-                return render_template('auth/conexion.html', message=message)
+                return render_template('auth/conexion.html', message=message, flip=False)
 
             new_client = Client(
                 first_name=first_name,
@@ -52,7 +52,7 @@ def inscription():
                 db.session.commit()
             else:
                 message="erreur lors de la création du compte"
-                return render_template('auth/conexion.html', message=message)
+                return render_template('auth/conexion.html', message=message, flip=False)
             session['logged_in'] = True
             session['client_id'] = new_client.id
             session['account_number'] = account_number
@@ -60,8 +60,8 @@ def inscription():
         except Exception as e:
             db.session.rollback()
             message=f"une erreur est survenue lors de l'enregistrement : {str(e)}"
-            return render_template('auth/conexion.html', message=message)
-        return render_template('auth/success.html', client=new_client, account_number=account_number)
+            return render_template('auth/conexion.html', message=message, flip=False)
+        return render_template('auth/success.html', client=new_client, account_number=account_number, )
     return render_template('auth/success.html')
 
 @auth_bp.route('/conexion', methods=['GET', 'POST'])
@@ -83,21 +83,22 @@ def conexion():
 
             if not login_client:
                 message = "Aucun utilisateur trouvé avec ces informations"
-                return render_template('auth/conexion.html', message=message)
+                return render_template('auth/conexion.html', message=message, flip=True)
 
             # Vérification du mot de passe
             if login_client.password != login_password:
                 message = "Mot de passe incorrect"
-                return render_template('auth/conexion.html', message=message)
+                return render_template('auth/conexion.html', message=message, flip=True)
 
             login_account = Account.query.filter_by(account_number=login_account_number).first()
 
             if not login_account:
                 message = "Aucun compte trouvé avec ce numéro de compte"
-                return render_template('auth/conexion.html', message=message)
+                return render_template('auth/conexion.html', message=message, flip=True)
             session['logged_in'] = True
             session['client_id'] = login_client.id
             session['account_number'] = login_account.account_number
+
 
             return render_template('auth/success.html',
                                    client=login_client,
@@ -106,36 +107,8 @@ def conexion():
 
         except Exception as e:
             message = f"Erreur lors de la connexion : {str(e)}"
-            return render_template('auth/conexion.html', message=message)
+            return render_template('auth/conexion.html', message=message, flip=True)
 
     return render_template('auth/success.html')
 
 
-@auth_bp.route('/home')
-def home():
-    # Vérification que l'utilisateur est connecté
-    if not session.get('logged_in'):
-        return redirect(url_for('auth.conexion'))
-
-    # Récupération des données depuis la session
-    client_id = session.get('client_id')
-    account_number = session.get('account_number')
-
-    # Récupération du client complet si nécessaire
-    client = Client.query.get(client_id)
-    account = Account.query.filter_by(account_number=account_number).first()
-
-    transactions = Transaction.query.filter(
-        (Transaction.sender_account_number == account_number) |
-        (Transaction.receiver_account_number == account_number)
-    ).order_by(Transaction.time.desc()).all()
-
-    recent_transactions = transactions[:5]
-
-    return render_template('home.html',
-                           client=client,
-                           account_number=account_number,
-                           account=account,
-                           transactions=transactions,
-                           recent_transactions=recent_transactions
-                           )

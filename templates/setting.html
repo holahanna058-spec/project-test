@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% block head %}
+<link rel="stylesheet" href="static-auth/conexion.css">
+<title>settings</title>
+{% endblock %}
+{% block title %}setting{% endblock %}
+
+{% block content %}
+<div id="notif" class="notification">
+  🔒 Compte bloqué avec succès
+</div>
+ <h2 id="center">Paramètres</h2>
+    <div id="buttons">
+        <form action="{{ url_for('routes.block') }}">
+            <button class="btn-save-continue"> bloquer le compte</button>
+        </form>
+        <form action="{{ url_for('routes.deblock') }}">
+            <button class="btn-save-continue"> Débloquer </button>
+        </form>
+    </div>
+    <div id="solde">
+        <p id="text-2">vos informations</p>
+        <p class="text-3">Nom:   {{ client.first_name }} {{ client.last_name }} </p>
+        <p class="text-3">solde:   {{ account.balance }} </p>
+        <p class="text-3">Numéro de compte:   {{account.account_number}}</p>
+        <p class="text-3">
+            <span> etat du compte:  </span>
+            {% if account.status == 'active' %}
+                <span> actif</span>
+            {% else  %}
+                <span> bloqué</span>
+            {% endif %}
+        </p>
+        <p class="text-3">CNIB:   {{ client.cnib }} </p>
+        <p class="text-3">Date de naissance:   {{ client.birthdate }} </p>
+        <p class="text-3">
+            <span> profil:  </span>
+            {% if client.income_source == 'employee' %}
+                <span> salarié</span>
+            {% elif client.income_source == 'student'  %}
+                <span> étudiant</span>
+            {% elif client.income_source == 'retired'  %}
+                <span> retraité</span>
+            {% elif client.income_source == 'unemployed'  %}
+                <span> sans emploi</span>
+            {% elif client.income_source == 'independent'  %}
+                <span> indépendant</span>
+            {% endif %}
+        </p>
+    </div>
+<script>
+function afficherNotification() {
+  const notif = document.getElementById('notif');
+  notif.style.display = 'block';
+  setTimeout(() => {
+    notif.style.display = 'none';
+  }, 3000);
+}
+</script>
+
+{% endblock %}

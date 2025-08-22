@@ -18,7 +18,7 @@
         </section>
         <section class="box">
             <div id="box-text">
-                <section class="sec active"  onclick="showRecent()">Transaction récentes</section>
+                <section class="sec active"  onclick="showRecent()" id="recent">Transaction récentes</section>
                 <section class="sec" onclick="showAll()" id="voir-tout">Voir tout </section>
             </div>
         </section>
@@ -27,7 +27,7 @@
                {% if transactions %}
                     <div id="recent-transactions">
                         {% for transaction in recent_transactions %}
-                            {% include 'transaction/transaction_items.html' %}
+                            {% include 'transactions/transaction_items.html' %}
                         {% endfor %}
                     </div>
 
@@ -44,21 +44,80 @@
         <script>
             function showRecent() {
                 document.getElementById("recent-transactions").style.display = "block";
-                 document.getElementById("all-transactions").style.display = "none";
+                document.getElementById("all-transactions").style.display = "none";
+                document.getElementById("recent").classList.add("active");
+                document.getElementById("voir-tout").classList.remove("active");
             }
 
             function showAll() {
                 document.getElementById("recent-transactions").style.display = "none";
                 document.getElementById("all-transactions").style.display = "block";
+                document.getElementById("recent").classList.remove("active");
+                document.getElementById("voir-tout").classList.add("active");
             }
             if(window.location.hash === "#voir-tout") {
                 showAll();
             }
+            else {
+                showRecent();
+            }
         </script>
     </div>
     <div id="right">
-
+        <div class="finances">
+            <canvas id="financeChart"></canvas>
+        </div>
+        <div class="finances2">
+            <h3> partagez votre profil </h3>
+            {% if img_data %}
+            <img src="data:image/png;base64,{{ img_data }}" alt="QR Code">
+            {% endif %}
+        </div>
     </div>
     </div>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('financeChart').getContext('2d');
+  const financeChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: {{ labels|tojson }},
+      datasets: [{
+        label: 'Évolution du compte',
+        data: {{ data|tojson }},
+        fill: false,
+        borderColor: '#ff7f27',
+        tension: 0.1
+      }]
+    },
+     options: {
+      plugins: {
+        legend: {
+          labels: {
+            color: 'black'
+          }
+        },
+      },
+      scales: {
+        x: {
+          ticks: {
+            color: 'black',
+            font: {
+                size: 11,
+                weight: 'bold'
+            },
+          },
+        },
+        y: {
+          ticks: {
+            color: 'black',
+            font: {
+                size: 11,
+                weight: 'bold'
+            }
+          },
+         }}
+    }
+  });
+</script>
 {% endblock %}

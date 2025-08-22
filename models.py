@@ -4,17 +4,19 @@ from ext import  db
 class Transaction(db.Model):
     __tablename__ = 'transactions'
     id = db.Column(db.Integer, primary_key=True)
-    sender_account_number = db.Column(db.String(9), nullable=False)
-    receiver_account_number = db.Column(db.String(9), nullable=False)
+    sender_account_number = db.Column(db.String(9), nullable=True)
+    receiver_account_number = db.Column(db.String(9), nullable=True)
     amount = db.Column(db.Numeric(12, 3), nullable=False)
     time = db.Column(db.DateTime, nullable=False)
     transaction_type = db.Column(db.String(20), nullable=False)
-    def __init__(self, sender_account_number, receiver_account_number, amount, time, transaction_type):
+    source=db.Column(db.String(20))
+    def __init__(self, sender_account_number, receiver_account_number, amount, time, transaction_type, source):
         self.sender_account_number = sender_account_number
         self.receiver_account_number = receiver_account_number
         self.amount = amount
         self.time = time
         self.transaction_type = transaction_type
+        self.source = source
     #    def __repr__(self):
     #    return '<Transaction %r>' % self.id
 

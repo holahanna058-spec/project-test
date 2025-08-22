@@ -1,22 +1,44 @@
+
 <hr class="nav-item-divider-main">
-<p><strong>{{ transaction.time.strftime('%d/%m/%Y %H:%M') }}</strong></p><br><br>
 <div class="history-box">
+    <div id="surface">
+        <span>  <strong>{{ transaction.time.strftime('%d/%m/%Y %H:%M') }}</strong></span> <br>
+
     <div class="display">
         {% if transaction.sender_account_number == account.account_number %}
-            <img src="https://cdn-icons-png.flaticon.com/128/6941/6941884.png" alt="">
-            <span>
-                <span>Transféré à</span><br>
-                <span>{{ transaction.receiver_account_number }}</span>
-            </span>
+            {% if transaction.transaction_type == "WITHDRAW" %}
+                <img src="https://cdn-icons-png.flaticon.com/128/6941/6941884.png" alt="">
+                <span>
+                    <span>retrait sur</span><br>
+                    <span>{{ transaction.sender_account_number }}</span>
+                </span>
+            {% else %}
+                <img src="https://cdn-icons-png.flaticon.com/128/6941/6941884.png" alt="">
+                <span>
+                    <span>Transféré à</span><br>
+                    <span>{{ transaction.receiver_account_number }}</span>
+                </span>
+            {% endif %}
         {% else %}
-            <img src="https://cdn-icons-png.flaticon.com/128/10486/10486521.png" alt="">
-            <span>
-                <span>Reçu de</span><br>
-                <span>{{ transaction.sender_account_number }}</span>
-            </span>
+            {% if transaction.transaction_type == "DEPOSIT" %}
+                <img src="https://cdn-icons-png.flaticon.com/128/10486/10486521.png" alt="">
+                <span>
+                    <span>depôt sur</span><br>
+                    <span>{{ transaction.receiver_account_number }}</span>
+                </span>
+            {% else %}
+                <img src="https://cdn-icons-png.flaticon.com/128/10486/10486521.png" alt="">
+                <span>
+                    <span>Reçu de</span><br>
+                    <span>{{ transaction.sender_account_number }}</span>
+                </span>
+            {% endif %}
         {% endif %}
+        <div>
+            <span class="green" id="time">{{ transaction.amount }} CFA</span>
+        </div>
     </div>
-    <div>
-        <span class="green">{{ transaction.amount }} CFA</span>
+
     </div>
 </div>
+<br><br>

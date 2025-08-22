@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title></title>
     <link rel="stylesheet" href="../static/layout.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
     {% block head %}{% endblock %}
 </head>
 <body>
@@ -16,45 +17,45 @@
   </div>
   <nav class="sidebar-nav">
     <ul>
-      <li class="nav-item active">
-        <a href="{{ url_for('auth.home') }}">
+      <li class="nav-item {% if request.path == '/home' %}active{% endif %}">
+        <a href="{{ url_for('routes.home') }}" >
             <img src="https://cdn-icons-png.flaticon.com/128/2549/2549900.png" class="icon" alt="">
           <span>Acceuil</span>
         </a>
       </li>
 
-      <li class="nav-item">
-        <a href="{{ url_for('transactions.deposit') }}">
+      <li class="nav-item {% if request.path == '/deposit' %}active{% endif %}">
+        <a href="{{ url_for('transactions.deposit') }}" >
             <img src="https://cdn-icons-png.flaticon.com/128/482/482506.png" class="icon" alt="">
           <span>depot</span>
         </a>
       </li>
-      <li class="nav-item">
+      <li class="nav-item {% if request.path == '/transfert' %}active{% endif %}">
         <a href="{{ url_for('transactions.transfert') }}">
             <img src="https://cdn-icons-png.flaticon.com/128/12748/12748547.png" class="icon" alt="">
             <span>transfert</span>
         </a>
       </li>
-      <li class="nav-item">
+      <li class="nav-item {% if request.path == '/withdraw' %}active{% endif %}">
         <a href="{{ url_for('transactions.withdraw') }}">
             <img src="https://cdn-icons-png.flaticon.com/128/736/736948.png" class="icon" alt="">
             <span>retrait</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a href="{{ url_for('auth.home') }}#voir-tout">
+      <li class="nav-item {% if request.path == '/home#voir-tout' %}active{% endif %}">
+        <a href="{{ url_for('routes.home') }}#voir-tout">
             <img src="https://cdn-icons-png.flaticon.com/128/3503/3503786.png" class="icon" alt="">
           <span>historique</span>
         </a>
       </li>
-      <li class="nav-item-divider"></li>
+      <li class="nav-item-divider {% if request.path == '/settings' %}active{% endif %}"></li>
       <li class="nav-item">
-        <a href="#">
+        <a href="{{ url_for('routes.settings') }}">
              <img src="https://cdn-icons-png.flaticon.com/128/2099/2099058.png" class="icon" alt="">
           <span>parametre</span>
         </a>
       </li>
-      <li class="nav-item">
+      <li class="nav-item {% if request.path == '/#' %}active{% endif %}">
         <a href="#">
              <img src="https://cdn-icons-png.flaticon.com/128/2099/2099058.png" class="icon" alt="">
           <span>Autres</span>
@@ -64,6 +65,7 @@
   </nav>
    </div>
     <div class="side1">
+        {% if not hide_header %}
         <header>
         <div id="up-body">
             <div>
@@ -78,13 +80,15 @@
                         <div><span> {{client.first_name}}</span>
                         <p>{{client.last_name}}</p></div>
                 </div>
-                <div class="info" id="ifo"> <a href="" class="info">infos</a></div>
+                <div class="info" id="ifo"> <a href="{{url_for('routes.settings')}}" class="info">infos</a></div>
             </div>
         </div>
         </header>
+        {% endif %}
         <main>
             {% block content %}{% endblock %}
         </main>
+    {% if not hide_header %}
         <footer class="site-footer">
       <div class="footer-container">
         <div class="footer-top">
@@ -119,17 +123,20 @@
         <div class="newsletter-section">
           <p class="newsletter-title">COURRIER SEMESTRIEL</p>
           <div class="newsletter-form">
-            <input type="email" placeholder="NAME@EMAIL.COM" class="newsletter-input" />
+            <input type="email" placeholder="NAME@EMAIL.COM" class="newsletter-input" name="newsletter" />
             <button class="newsletter-subscribe">JE M'ABONNES</button>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <p class="copyright">© 2017 | WHY LOCOMOTIVE?</p>
+          <p class="copyright">© 2017 | WHY MONEY Xchange ?</p>
         </div>
       </div>
     </footer>
+        {% endif %}
     </div>
 </div>
+
 </body>
+
 </html>
