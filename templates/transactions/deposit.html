@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% block head %}
+<link rel="stylesheet" href="../../static/static-auth/conexion.css">
+<title>Acceui/faire-un-depot</title>
+{% endblock %}
+{% block title %}Acceuil{% endblock %}
+
+{% block content %}
+    <div class="card-container-trans">
+        <div class="card">
+            <div class="card-front">
+                <div class="form-header">
+                    <a><h1 class="card-title">Solde: {{account.balance}}</h1></a>
+                </div>
+                <div class="steps-progress">
+                    <div class="step active">
+                        <div class="circle">°</div>
+                        <span>sécurisé</span>
+                    </div>
+                    <div class="step">
+                        <div class="circle">°</div>
+                        <span>fiable</span>
+                    </div>
+                    <div class="step">
+                        <div class="circle">°</div>
+                        <span>rapide</span>
+                    </div>
+                </div>
+                <form class="register-form" action="{{ url_for('transactions.deposit') }}" method="POST">
+                    <h2 class="form-section-title">Depot sur le compte</h2>
+                    <div class="form-row name-row">
+                        <div class="form-group last-name">
+                            <label for="last_name">Montant</label>
+                            <input type="number" id="last_name" name="amount" placeholder="montant" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row two-columns">
+                        <div class="form-group">
+                            <label for="withdraw-source" >Source</label>
+                            <select id="withdraw-source" name="source">
+                                <option value="bank">- banque -</option>
+                                <option value="species">- espèce -</option>
+                                <option value="check">- chèque -</option>
+                                <option value="mobile-transfert">- transfert mobile -</option>
+                                <option value="other">- Autre -</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cnib">cnib</label>
+                            <input type="text" id="cnib" name="cnib" placeholder="B00000000" maxlength="9">
+                        </div>
+                    </div>
+
+                    <div class="education-block">
+                        <div class="form-row three-columns">
+                            <div class="form-group">
+                                <label for="code">code</label>
+                                <input type="number" id="code" placeholder="1234" name="code">
+                            </div>
+                            <div class="form-group">
+                                <p  class="green">{{message}} </p>
+                                <p>vérifiez les informations avant de valider</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save-continue">valider</button>
+                    </div>
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+{% endblock %}
