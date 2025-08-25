@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, DecimalField, SelectField, PasswordField, DateField, IntegerField, SubmitField
+from wtforms import StringField, DecimalField, SelectField, PasswordField, DateField, IntegerField, SubmitField, HiddenField
 from wtforms.validators import DataRequired, Email, NumberRange, Length, EqualTo
 from decimal import Decimal
 
@@ -131,6 +131,10 @@ class RegisterForm(FlaskForm):
 class BlockAccountForm(FlaskForm):
         submit_block = SubmitField('Bloquer le compte')
 
+class DeleteTransactionForm(FlaskForm):
+        transaction_id = HiddenField("ID de la transaction")
+        submit_delete = SubmitField('supprimer')
+
 class DeblockAccountForm(FlaskForm):
         submit_deblock = SubmitField('Débloquer le compte')
 
@@ -145,3 +149,7 @@ class CreateAccount(FlaskForm):
     transaction_code = IntegerField('code de transaction du nouveau compte ',
                                        validators=[DataRequired(message="Le code de transaction est requis")])
     submit = SubmitField('Nouveau Compte')
+
+class DeleteTransactionForm(FlaskForm):
+    transaction_id = HiddenField(validators=[DataRequired()])
+    submit_delete = SubmitField('Supprimer')

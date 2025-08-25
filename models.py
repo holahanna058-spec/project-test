@@ -1,6 +1,7 @@
 from sqlalchemy import text
 from ext import  db
-
+import datetime
+from datetime import datetime
 class Transaction(db.Model):
     __tablename__ = 'transactions'
     id = db.Column(db.Integer, primary_key=True)
@@ -59,11 +60,25 @@ class Account(db.Model):
             self.status = status
             self.transaction_code = transaction_code
 
+class DeletedTransaction(db.Model):
+    __tablename__ = 'deletedtransactions'
+    id = db.Column(db.Integer, primary_key=True)
+    client_id = db.Column(db.Integer, db.ForeignKey('clients.id'), nullable=False)
+    transaction_id = db.Column(db.Integer, db.ForeignKey('transactions.id'), nullable=False)
 
+    __table_args__ = (
+        db.UniqueConstraint('client_id', 'transaction_id', name='unique_client_transaction'),
+    )
 
+class Journal(db.Model):
+    __tablename__ = 'journal'
+    id = db.Column(db.Integer, primary_key=True)
+    client_id = db.Column(db.Integer, db.ForeignKey('clients.id'))
+    action = db.Column(db.String(100), nullable=False)
+    details = db.Column(db.Text)
+    time = db.Column(db.DateTime, default=datetime.now)
 
+    clients = db.relationship('Client', backref=db.backref('journal_entries', lazy=True))
 
-
-
-
-
+    def __repr__(self):
+        return f'<Journal {self.action} par client {self.client_id}>'

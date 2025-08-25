@@ -1,7 +1,42 @@
-cd "C:\Program Files\PostgreSQL\15\bin"
+cd "C:\Program Files\PostgreSQL\17\bin"
 createdb -U postgres transaction_testv2
-psql -U postgres -d transaction_testv2 -f "C:\Users\Kossouvi\Desktop\test\transaction_v2.sql"
+psql -U postgres -d transaction_v2 -f "CC:\Users\hanna\Desktop\transaction_v3.sql"
 
 
 -d transaction_testv2 : nom de la base cible (que tucrée manuellement)
 -f ... : chemin complet vers le fichier .sql
+
+transaction_v3=# \dS journal
+                                          Table ½ public.journal ╗
+  Colonne  |            Type             | Collationnement | NULL-able |             Par dÚfaut
+-----------+-----------------------------+-----------------+-----------+-------------------------------------
+ id        | integer                     |                 | not null  | nextval('journal_id_seq'::regclass)
+ client_id | integer                     |                 |           |
+ action    | character varying(50)       |                 | not null  |
+ details   | text                        |                 |           |
+ time      | timestamp without time zone |                 |           | CURRENT_TIMESTAMP
+Index :
+    "journal_pkey" PRIMARY KEY, btree (id)
+Contraintes de clÚs ÚtrangÞres :
+    "journal_client_id_fkey" FOREIGN KEY (client_id) REFERENCES clients(id)
+
+    roles dans la bases de données:
+CREATE ROLE admin_user LOGIN PASSWORD 'admin_password';
+CREATE ROLE application_writer LOGIN PASSWORD 'writer_password';
+CREATE ROLE full_access_user LOGIN PASSWORD 'full_password';
+
+GRANT CONNECT ON DATABASE transaction_v3 TO admin_user;
+GRANT CONNECT ON DATABASE transaction_v3 TO application_writer;
+GRANT CONNECT ON DATABASE transaction_v3 TO full_access_user;
+
+GRANT USAGE ON SCHEMA public TO admin_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO admin_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO admin_user;
+
+GRANT USAGE ON SCHEMA public TO application_writer;
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO application_writer;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE ON TABLES TO application_writer;
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO full_access_user;
+GRANT USAGE, CREATE ON SCHEMA public TO full_access_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO full_access_user;

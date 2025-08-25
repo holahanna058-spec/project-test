@@ -15,7 +15,7 @@
     margin: 20px;
 }
 main{
-    background-image: url("images/istockphoto-1333879313-612x612.jpg");
+    background-image: url("images/background.jpg");
     background-repeat: no-repeat;
     background-size: cover;
 }
@@ -41,7 +41,7 @@ main{
 
 .info{
     text-decoration: none;
-    background-color: darkgrey;
+    background-color: #e9d749;
     color: black;
     padding: 5px;
     height: 17px;
@@ -60,7 +60,7 @@ div.info{
 }
 #solde{
     background-color: whitesmoke;
-    opacity: 0.6;
+    opacity: 0.7;
     margin: 50px;
     box-shadow: 0px 0px 30px #ccc;
     padding: 30px;
@@ -91,7 +91,9 @@ div.info{
 
 /* Styles généraux du footer */
 .site-footer {
-  background-color: #fafafa;
+  background-image: url("images/wave-haikei.png");
+  background-repeat: no-repeat;
+  background-size: cover;
   padding: 50px 20px;
   text-align: center;
   font-family: var(--font-family-primary);
@@ -183,7 +185,7 @@ div.info{
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
-  color: var(--text-color-secondary);
+  color: #9a8a10;
   margin-bottom: 20px;
 }
 
@@ -214,7 +216,7 @@ div.info{
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--text-color-primary);
-  background-color: transparent;
+  background-color: #eae3d5;
   outline: none;
 }
 
@@ -224,6 +226,7 @@ div.info{
 
 .newsletter-subscribe {
   cursor: pointer;
+  background-color:#f0cc83;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -277,13 +280,15 @@ main {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
-  padding: 20px 0;
+  padding: 0px 0;
   font-family: var(--font-family);
 }
 
 .sidebar-header {
   padding: 0 20px 40px;
-  background-image : url_for("images/wave-haikei (1).png")
+  background-image : url("images/wave-haikei (1).png");
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .logo {
@@ -294,9 +299,8 @@ main {
 }
 
 .logo img {
-  width: 30px;
-  animation: float 2s ease-in-out infinite;
-  margin-right: 10px;
+  width: 50px;
+  margin-left: 10px;
 
 }
 
@@ -414,8 +418,8 @@ background-color: #fe9b56;
 
 }
 .history-box{
-    padding: 20px;
-    background-color: #f0f4f7;
+    padding: 10px 20px 0px 20px;
+    background-color: #ecf5fb;
 }
 
 .display{
@@ -513,5 +517,21 @@ background-color: #fe9b56;
     padding-top:20px;
     margin: 0px 0px 10px 90px;
 
+}
+
+.greenz{
+  background-color: #c3ceee;
+  margin-left:20px;
+  margin-bottom:30px;
+  padding: 10px;
+  border-radius:15px;
+  border: none;
+}
+#sup{
+
+  margin-left: 90px;
+}
+.greenz:hover{
+  background-color: rgb(217, 18, 18);
 }
 

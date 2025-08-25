@@ -1,11 +1,11 @@
-from flask import request, render_template, Blueprint, session, redirect, url_for
-from models import Client, Account, Transaction
+from flask import request, render_template, Blueprint, session, redirect, url_for, flash
+from models import Client, Account, Transaction, DeletedTransaction, Journal
 from ext import db
 from datetime import datetime, timedelta
 import qrcode
 import io
 import base64
-from forms import BlockAccountForm, DeblockAccountForm
+from forms import BlockAccountForm, DeblockAccountForm, DeleteTransactionForm
 
 
 routes_bp= Blueprint('routes', __name__)
@@ -20,13 +20,16 @@ def home():
 
     client = Client.query.get(client_id)
     account = Account.query.filter_by(account_number=account_number).first()
-
+    hidden_ids = db.session.query(DeletedTransaction.transaction_id).filter_by(client_id=client_id).all()
+    hidden_ids = [h[0] for h in hidden_ids]
     transactions = Transaction.query.filter(
-        (Transaction.sender_account_number == account_number) |
-        (Transaction.receiver_account_number == account_number)
+        ((Transaction.sender_account_number == account_number) |
+        (Transaction.receiver_account_number == account_number))&
+    (~Transaction.id.in_(hidden_ids))
     ).order_by(Transaction.time.desc()).all()
 
     recent_transactions = transactions[:3]
+    
 
     now = datetime.now()
     two_months_ago = now - timedelta(days=60)
@@ -66,6 +69,7 @@ def home():
                            account=account,
                            transactions=transactions,
                            recent_transactions=recent_transactions,
+                           delete_form=DeleteTransactionForm(),
                            labels=labels,
                            data= solde_points,
                            img_data=img_str
@@ -75,7 +79,7 @@ def home():
 def profil(client_id):
     client = Client.query.get(client_id)
     if not client:
-        return "Profil introuvable", 404
+        return "Profil introuvable", 
     return render_template('profil.html', client=client)
 
 @routes_bp.route('/settings')
@@ -102,6 +106,8 @@ def block():
     client = Client.query.get(client_id)
     account = Account.query.filter_by(account_number=account_number).first()
     account.status='closed'
+    log_block = Journal(client_id=client.id, action=f'blocage_du_compte_{account.account_number}_par_client_id_{client.id}', details=f"IP: {request.remote_addr}")
+    db.session.add(log_block)
     db.session.commit()
     return redirect(url_for('routes.settings'))
 
@@ -115,5 +121,40 @@ def deblock():
     client = Client.query.get(client_id)
     account = Account.query.filter_by(account_number=account_number).first()
     account.status='active'
+    log_deblock = Journal(client_id=client.id, action=f'deblocage_du_compte_{account.account_number} par_client_id{client.id}', details=f"IP: {request.remote_addr}")
+    db.session.add(log_deblock)
     db.session.commit()
     return redirect(url_for('routes.settings'))
+
+@routes_bp.route('/delete', methods=['POST'])
+def delete():
+    if not session.get('logged_in'):
+        return redirect(url_for('auth.conexion'))
+    client_id = session.get('client_id')
+    account_number = session.get('account_number')
+    client = Client.query.get(client_id)
+    account = Account.query.filter_by(account_number=account_number).first()
+    form = DeleteTransactionForm()
+    if form.validate_on_submit(): 
+        transaction_id = int(form.transaction_id.data)
+        transaction_deleted = Transaction.query.get(transaction_id)
+        existing = DeletedTransaction.query.filter_by(
+            client_id=client_id,
+            transaction_id=transaction_id
+        ).first()
+        if transaction_deleted.sender_account_number != account_number and transaction_deleted.receiver_account_number != account_number:
+            flash("transaction non trouvée", "error")
+            return redirect(url_for('routes.home'))
+        if not existing:
+            deleted = DeletedTransaction(client_id=client_id, transaction_id=transaction_id)
+            db.session.add(deleted)
+            log_delete = Journal(client_id=client.id, action=f'suppression_de_transaction_id_{deleted.transaction_id}_par_{client_id}', details=f"IP: {request.remote_addr}")
+            db.session.add(log_delete)
+            db.session.commit()
+            flash("Transaction masquée avec succès", "success")
+            return redirect(url_for('routes.home'))
+
+        else:
+            flash("Cette transaction est déjà masquée", "info")
+
+    return redirect(url_for('routes.home'))

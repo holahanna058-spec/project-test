@@ -271,6 +271,20 @@ input::placeholder {
     color: #fff;
     width: 100%;
 }
+.btn-valid {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--primary-orange);
+    color: #fff;
+    width: 100%;
+}
+.btn-valid:hover{
+        background-color: #f0cc83;
+
+}
 .btn-save-continue2 {
     padding: 12px ;
     border: none;

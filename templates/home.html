@@ -69,7 +69,7 @@
             <canvas id="financeChart"></canvas>
         </div>
         <div class="finances2">
-            <h3> partagez votre profil </h3>
+            <h3 class="greenF"> partagez votre profil </h3>
             {% if img_data %}
             <img src="data:image/png;base64,{{ img_data }}" alt="QR Code">
             {% endif %}
@@ -77,48 +77,29 @@
     </div>
     </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script id="chart-data" type="application/json">
+  {
+    "labels": {{ labels|tojson }},
+    "data": {{ data|tojson }}
+  }
+</script>
+
 <script>
+  const chartData = JSON.parse(document.getElementById("chart-data").textContent);
   const ctx = document.getElementById('financeChart').getContext('2d');
   const financeChart = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: {{ labels|tojson }},
+      labels: chartData.labels,
       datasets: [{
         label: 'Activité du compte',
-        data: {{ data|tojson }},
+        data: chartData.data,
         fill: false,
         borderColor: '#ff7f27',
         tension: 0.1
       }]
-    },
-     options: {
-      plugins: {
-        legend: {
-          labels: {
-            color: 'black'
-          }
-        },
-      },
-      scales: {
-        x: {
-          ticks: {
-            color: 'black',
-            font: {
-                size: 11,
-                weight: 'bold'
-            },
-          },
-        },
-        y: {
-          ticks: {
-            color: 'black',
-            font: {
-                size: 11,
-                weight: 'bold'
-            }
-          },
-         }}
     }
   });
 </script>
+
 {% endblock %}

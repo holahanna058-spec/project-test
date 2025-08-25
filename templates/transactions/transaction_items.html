@@ -37,6 +37,13 @@
         <div>
             <span class="green" id="time">{{ transaction.amount }} CFA</span>
         </div>
+        <div id="sup">
+            <form method="POST" action="{{ url_for('routes.delete') }}">
+                {{ delete_form.transaction_id(value=transaction.id) }}
+                {{ delete_form.hidden_tag() }}
+                {{ delete_form.submit_delete(class="greenz") }}
+            </form>
+        </div>
     </div>
 
     </div>
