@@ -1,0 +1,7 @@
+cd "C:\Program Files\PostgreSQL\15\bin"
+createdb -U postgres transaction_testv2
+psql -U postgres -d transaction_testv2 -f "C:\Users\Kossouvi\Desktop\test\transaction_v2.sql"
+
+
+-d transaction_testv2 : nom de la base cible (que tucrée manuellement)
+-f ... : chemin complet vers le fichier .sql
