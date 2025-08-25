@@ -37,7 +37,8 @@
                         {% endfor %}
                     </div>
                {% else %}
-                    <p>Aucune transaction sur le compte.</p>
+                    <p id="white">Aucune transaction sur le compte </p>
+                    <img id="load" src="../static/images/Loading 40 _ Paperplane.gif" alt=""/>
                {% endif %}
             </div>
         </section>
@@ -83,7 +84,7 @@
     data: {
       labels: {{ labels|tojson }},
       datasets: [{
-        label: 'Évolution du compte',
+        label: 'Activité du compte',
         data: {{ data|tojson }},
         fill: false,
         borderColor: '#ff7f27',

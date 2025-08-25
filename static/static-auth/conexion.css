@@ -73,6 +73,27 @@
     align-items: center;
     margin-bottom: 20px;
 }
+#toggle-create-account{
+    display:inline;
+    width: 30px; height: 30px;
+
+}
+.greene{
+    color: #f8961e;
+ }
+#label-checkbox{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+#label-checkbox span{
+    width: 400px;
+}
+.form-header2 {
+    margin-top: 20px;
+    margin-left: 100px;
+}
 
 .form-header .card-title {
     font-size: 2em;

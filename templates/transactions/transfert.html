@@ -3,70 +3,73 @@
 <link rel="stylesheet" href="../../static/static-auth/conexion.css">
 <title>Acceuil/faire-un-transfert</title>
 {% endblock %}
-{% block title %}Acceuil{% endblock %}
+{% block title %}transfert{% endblock %}
 
 {% block content %}
+    <div class="form-header2">
+        <h1 class="card-title">Solde: {{account.balance}}</h1>
+    </div>
     <div class="card-container-trans">
         <div class="card">
             <div class="card-front">
-                <div class="form-header">
-                    <a><h1 class="card-title">Solde: {{account.balance}}</h1></a>
-                </div>
+
                 <div class="steps-progress">
                     <div class="step active">
                         <div class="circle">°</div>
                         <span>sécurisé</span>
                     </div>
-                    <div class="step">
+                    <div class="step active">
                         <div class="circle">°</div>
                         <span>fiable</span>
                     </div>
-                    <div class="step">
+                    <div class="step active">
                         <div class="circle">°</div>
                         <span>rapide</span>
                     </div>
                 </div>
-                <form class="register-form" action="{{ url_for('transactions.transfert') }}" method="POST">
+                <form class="TransferForm" method="POST">
+                    {{ form.hidden_tag() }}
                     <h2 class="form-section-title">Transfert d'argent</h2>
+
                     <div class="form-row name-row">
                         <div class="form-group last-name">
-                            <label for="last_name">Montant</label>
-                            <input type="number" id="last_name" placeholder="0.00 cfa" required name="amount">
+                            {{ form.amount.label }}
+                            {{ form.amount(id="last_name", placeholder="0.00 cfa", required=true) }}
                         </div>
+
                         <div class="form-row name-row">
-                            <label for="first_name">Numéro du destinataire</label><br>
+                            {{ form.receiver_account_number.label }}
                             <div class="form-group last-name">
-                                <input type="text" id="first_name" placeholder="ACC000000" name="receiver_account_number">
+                                {{ form.receiver_account_number(id="first_name", placeholder="ACC000000", ) }}
                             </div>
                         </div>
                     </div>
 
                     <div class="form-row two-columns">
-
                         <div class="form-group">
-                            <label for="cnib">cnib</label>
-                            <input type="text" id="cnib" placeholder="B00000000" maxlength="9" name="cnib">
+                            {{ form.cnib.label }}
+                            {{ form.cnib(id="cnib", placeholder="B00000000", maxlength="9") }}
                         </div>
                     </div>
+
                     <div class="education-block">
                         <div class="form-row three-columns">
                             <div class="form-group">
-                                <label for="code-1">code de transaction</label>
-                                <input type="number" id="code-1" placeholder="1234" name="code">
+                                {{ form.code.label }}
+                                {{ form.code(id="code-1", placeholder="1234") }}
                             </div>
                             <div class="form-group">
-                                <p class="green">{{message}} </p>
+                                <p class="greene">{{message}} </p>
                                 <p>vérifiez les informations avant de valider</p>
                             </div>
                         </div>
                     </div>
+
                     <div class="form-actions">
                         <button type="submit" class="btn-save-continue">Transférer</button>
                     </div>
                 </form>
             </div>
-
-
         </div>
     </div>
 {% endblock %}

@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 from auth import auth_bp
+from forms import LoginForm, RegisterForm, CreateAccount
 from ext import db
 from transactions import transaction_bp
 from routes import routes_bp
@@ -18,10 +19,12 @@ def create_app():
     app.register_blueprint(transaction_bp)
     app.register_blueprint(routes_bp)
 
-    # Route d'accueil
     @app.route('/')
     def index():
-        return render_template('auth/conexion.html')
+        login_form = LoginForm()
+        register_form = RegisterForm()
+        create_account_form=CreateAccount()
+        return render_template('auth/conexion.html', login_form=login_form, register_form=register_form, create_account_form=create_account_form)
     return app
 
 if __name__ == '__main__':

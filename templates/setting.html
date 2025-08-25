@@ -6,18 +6,19 @@
 {% block title %}setting{% endblock %}
 
 {% block content %}
-<div id="notif" class="notification">
-  🔒 Compte bloqué avec succès
-</div>
+
  <h2 id="center">Paramètres</h2>
-    <div id="buttons">
-        <form action="{{ url_for('routes.block') }}">
-            <button class="btn-save-continue"> bloquer le compte</button>
-        </form>
-        <form action="{{ url_for('routes.deblock') }}">
-            <button class="btn-save-continue"> Débloquer </button>
-        </form>
-    </div>
+<div id="buttons">
+    <form method="POST" action="{{ url_for('routes.block') }}">
+        {{ block_form.hidden_tag() }}
+        {{ block_form.submit_block(class="btn-save") }}
+    </form>
+
+    <form method="POST" action="{{ url_for('routes.deblock') }}">
+        {{ deblock_form.hidden_tag() }}
+        {{ deblock_form.submit_deblock(class="btn-save") }}
+    </form>
+</div>
     <div id="solde">
         <p id="text-2">vos informations</p>
         <p class="text-3">Nom:   {{ client.first_name }} {{ client.last_name }} </p>
@@ -37,12 +38,10 @@
             <span> profil:  </span>
             {% if client.income_source == 'employee' %}
                 <span> salarié</span>
-            {% elif client.income_source == 'student'  %}
-                <span> étudiant</span>
             {% elif client.income_source == 'retired'  %}
                 <span> retraité</span>
-            {% elif client.income_source == 'unemployed'  %}
-                <span> sans emploi</span>
+            {% elif client.income_source == 'other'  %}
+                <span> Non spécifé</span>
             {% elif client.income_source == 'independent'  %}
                 <span> indépendant</span>
             {% endif %}

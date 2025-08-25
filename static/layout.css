@@ -15,7 +15,7 @@
     margin: 20px;
 }
 main{
-    background-image: url("images/.png");
+    background-image: url("images/istockphoto-1333879313-612x612.jpg");
     background-repeat: no-repeat;
     background-size: cover;
 }
@@ -77,7 +77,7 @@ div.info{
     font-size: 20px;
     margin-bottom: 15px;
 }
-.green{
+.greene{
     color: #f8961e;
  }
 /* style du footer */
@@ -91,7 +91,7 @@ div.info{
 
 /* Styles généraux du footer */
 .site-footer {
-  background-color: #fff;
+  background-color: #fafafa;
   padding: 50px 20px;
   text-align: center;
   font-family: var(--font-family-primary);
@@ -103,7 +103,7 @@ div.info{
     height:300px;
 }
 
-/* Section du logo et des diviseurs */
+
 .footer-top {
   display: flex;
   align-items: center;
@@ -272,7 +272,7 @@ main {
   min-height: 100vh;
   position: sticky;
   top: 0;
-  background-color: #fff;
+  background-color: #fafafa;
   border-right: 1px solid var(--divider-color);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   display: flex;
@@ -283,6 +283,7 @@ main {
 
 .sidebar-header {
   padding: 0 20px 40px;
+  background-image : url_for("images/wave-haikei (1).png")
 }
 
 .logo {
@@ -391,6 +392,14 @@ background-color: #fe9b56;
     gap: 50px;
     margin-left: 100px;
 }
+#white{
+    text-align: center;
+}
+#load{
+    width: 300px;
+    height:300px;
+    margin-left: 150px;
+}
 #box-text section{
     padding: 15px;
     border-radius: 25px;
@@ -429,9 +438,7 @@ background-color: #fe9b56;
 .marge{
     margin-left: 50px;
 }
-#box-container{
-    background-color: ;
-}
+
 #time{
     margin-left: 150px;
 }
@@ -448,6 +455,19 @@ background-color: #fe9b56;
 .btn-save-continue:hover{
     background-color: #f0f4f7;
 }
+.btn-save {
+    padding:  25px;
+    margin-top:30px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #fe9b56;
+    color: black;
+}
+.btn-save:hover{
+    background-color: #f0f4f7;
+}
 #buttons{
     height: 100px;
     width: 100%;
@@ -455,38 +475,11 @@ background-color: #fe9b56;
     display: flex;
     gap: 50px;
 }
-#buttons button{
+.button{
      cursor: pointer;
 }
 #center{
     margin-left:250px;
-}
-.notification {
-  display: none;
-  position: fixed;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #323232;
-  color: #fff;
-  padding: 15px 25px;
-  border-radius: 6px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  z-index: 9999;
-  font-family: sans-serif;
-  font-size: 16px;
-  animation: slideDown 0.4s ease forwards;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -20px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
 }
 
 .finances{
@@ -494,16 +487,17 @@ background-color: #fe9b56;
     height: 300px;
     margin-top: 100px;
     margin-left:30px;
-    background-color: white;
+    background-color: #fafafa;
     border-radius: 40px;
     box-shadow: 0px 0px 30px #ccc;
 }
+
 .finances2{
     width:90%;
     height: 300px;
     margin-top: 100px;
     margin-left:30px;
-    background-color: #white;
+    background-color: #fafafa;
     border-radius: 40px;
     box-shadow: 0px 0px 30px #ccc;
 }
@@ -520,3 +514,4 @@ background-color: #fe9b56;
     margin: 0px 0px 10px 90px;
 
 }
+

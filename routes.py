@@ -5,6 +5,8 @@ from datetime import datetime, timedelta
 import qrcode
 import io
 import base64
+from forms import BlockAccountForm, DeblockAccountForm
+
 
 routes_bp= Blueprint('routes', __name__)
 @routes_bp.route('/home')
@@ -51,13 +53,12 @@ def home():
                 solde += float(t.amount)
         solde_points.append(solde)
 
-        profil_url = f"https://127.0.0.1:5000/settings/{client_id}"
+    profil_url = f"https://127.0.0.1:5000/settings/{client_id}"
 
-        qr = qrcode.make(profil_url)
-
-        buffer = io.BytesIO()
-        qr.save(buffer, format="PNG")
-        img_str = base64.b64encode(buffer.getvalue()).decode("utf-8")
+    qr = qrcode.make(profil_url)
+    buffer = io.BytesIO()
+    qr.save(buffer, format="PNG")
+    img_str = base64.b64encode(buffer.getvalue()).decode("utf-8")
 
     return render_template('home.html',
                            client=client,
@@ -87,9 +88,11 @@ def settings():
 
     client = Client.query.get(client_id)
     account = Account.query.filter_by(account_number=account_number).first()
-    return render_template("setting.html", hide_header=True, client=client, account=account)
+    block_form = BlockAccountForm()
+    deblock_form = DeblockAccountForm()
+    return render_template("setting.html", hide_header=True, client=client, account=account, block_form = block_form, deblock_form = deblock_form)
 
-@routes_bp.route('/block')
+@routes_bp.route('/block', methods=['POST'])
 def block():
     if not session.get('logged_in'):
         return redirect(url_for('auth.conexion'))
@@ -100,9 +103,9 @@ def block():
     account = Account.query.filter_by(account_number=account_number).first()
     account.status='closed'
     db.session.commit()
-    return render_template("setting.html", client=client, account=account)
+    return redirect(url_for('routes.settings'))
 
-@routes_bp.route('/deblock')
+@routes_bp.route('/deblock', methods=['POST'])
 def deblock():
     if not session.get('logged_in'):
         return redirect(url_for('auth.conexion'))
@@ -113,4 +116,4 @@ def deblock():
     account = Account.query.filter_by(account_number=account_number).first()
     account.status='active'
     db.session.commit()
-    return render_template("setting.html", client=client, account=account)
+    return redirect(url_for('routes.settings'))

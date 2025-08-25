@@ -7,134 +7,175 @@
 </head>
 <body id="body-login">
 <div class="card-container">
-        <div class="card {{ 'is-flipped' if flip else '' }}">
-            <div class="card-front">
-                <div class="form-header">
-                    <a href="#" onclick="toggleCard()" class="none"><h1 class="btn-save-continue2">Connexion</h1></a>
-                    <div class="already-member">←vous avez un compte? <a href="#" onclick="toggleCard()">connexion</a></div>
-                </div>
-                <div class="steps-progress">
-                    <div class="step active">
-                        <div class="circle">°</div>
-                        <span>sécurisé</span>
-                    </div>
-                    <div class="step">
-                        <div class="circle">°</div>
-                        <span>fiable</span>
-                    </div>
-                    <div class="step">
-                        <div class="circle">°</div>
-                        <span>rapide</span>
-                    </div>
-                </div>
-                <form class="register-form" action="{{ url_for('auth.inscription') }}" method="POST" >
-                    <h2 class="form-section-title">INSCRIPTION</h2>
-                    <div class="form-row name-row">
-                        <div class="form-group last-name">
-                            <label for="last_name">Nom</label>
-                            <input type="text" id="last_name" placeholder="Votre nom" required name="last_name">
-                        </div>
-                        <div class="form-row name-row">
-                            <label for="first_name">Prenoms</label><br>
-                            <div class="form-group last-name">
-                                <input type="text" id="first_name" placeholder="votre prenom" name="first_name">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="email">email</label>
-                            <input type="text" id="email" placeholder="votremail@gmail.com" name="email">
-                        </div>
-                    </div>
-                    <div class="form-row two-columns">
-                        <div class="form-group">
-                            <label for="income-source">Source de revenue</label>
-                            <select id="income-source" name="income_source">
-                                <option value="employee" >- Salarié -</option>
-                                <option value="retired" >- retraité -</option>
-                                <option value="student" >- etudiant -</option>
-                                <option value="unemployed" >- Sans emploi -</option>
-                                <option value="independent" >- independant -</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="cnib">cnib</label>
-                            <input type="text" id="cnib" placeholder="B00000000" maxlength="9" name="cnib">
-                        </div>
-                    </div>
-                    <div class="form-row two-columns">
-                        <div class="form-group">
-                            <label for="date-of-birth">Date de naissance</label>
-                            <input type="date" id="date-of-birth" placeholder="MM/DD/YY" name="birthdate" onfocus="(this.type='date')" onblur="(this.type='text')">
-                        </div>
-                        <div class="form-group gender-group">
-                            <label>Genre</label>
-                            <div class="gender-options">
-                                <label class="radio-label"><input type="radio" name="gender" value="male"> Homme</label>
-                                <label class="radio-label"><input type="radio" name="gender" value="female"> Femme</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="password">Définissez un mot de passe</label>
-                            <input type="password" id="password" placeholder="mot de passe" name="password">
-                        </div>
-                    </div>
-                    <h2 class="form-section-title">Définissez un code de transaction</h2>
-                    <div class="education-block">
-                        <div class="form-row three-columns">
-                            <div class="form-group">
-                                <label for="code-1">code</label>
-                                <input type="number" id="code-1" placeholder="1234" name="code1">
-                            </div>
-                            <div class="form-group">
-                                <label for="code-2">Confirmation du code</label>
-                                <input type="number" id="code-2" placeholder="1234" name="code2">
-                            </div>
-
-                        </div>
-                    </div>
-
-
-                    <p>{{message}}</p>
-                    <div class="form-actions">
-                        <button type="submit" class="btn-save-continue">S'inscrire</button>
-                    </div>
-                </form>
+    <div class="card {{ 'is-flipped' if flip else '' }}">
+        <div class="card-front">
+            <div class="form-header">
+                <a href="#" onclick="toggleCard()" class="none"><h1 class="btn-save-continue2">Connexion</h1></a>
+                <div class="already-member">←vous avez un compte? <a href="#" onclick="toggleCard()">connexion</a></div>
             </div>
-
-            <div class="card-back">
-                <a href="#" class="btn-save-continue3" onclick="toggleCard()">Créer un compte</a>
-                <h1 class="card-title">Connexion</h1>
-                <form action="{{ url_for('auth.conexion') }}" method="POST">
-                    <div class="form-group">
-                        <label for="login-email">Email</label>
-                        <input type="email" id="login-email" name="login_email" placeholder="Email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="login-cnib">cnib</label>
-                        <input type="text" id="login-cnib" name="login_cnib" placeholder="B00000000" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="login_account_number">Le Numero Du Compte:</label>
-                        <input type="text" id="login_account_number" name="login_account_number" placeholder="ACC000000" required>
-                    </div>
-                    <div class="form-group" id="passwd">
-                        <label for="login-password">Mot de passe</label>
-                        <input type="password" id="login-password" name="login_password" placeholder="Mot de passe" required>
-                    </div>
-                    <p>{{message}}</p>
-                    <button type="submit" class="btn-save-continue">Se connecter</button>
-                </form>
+            <div class="steps-progress">
+                <div class="step active">
+                    <div class="circle">°</div>
+                    <span>sécurisé</span>
+                </div>
+                <div class="step active">
+                    <div class="circle">°</div>
+                    <span>fiable</span>
+                </div>
+                <div class="step active">
+                    <div class="circle">°</div>
+                    <span>rapide</span>
+                </div>
             </div>
+            <h2 class="form-section-title">S'inscrire</h2>
+            <form method="POST" action="{{ url_for('auth.create_account') }}">
+                {{ create_account_form.hidden_tag() }}
+                <div id="label-checkbox">
+                        <input type="checkbox" id="toggle-create-account" {% if checkbox_checked %}checked{% endif %}>
+                        <span>Je suis déjà client et je veux créer un nouveau compte</span>
+                </div>
+                {% if messagenet %}
+                    <span class="greene">{{ messagenet }}</span>
+                {% endif %}
+
+                <div id="create-account-form" style="display: none; ">
+                    <div class="form-group">
+                    <div class="form-row two-columns">
+                        {{ create_account_form.existing_cnib.label }}
+                        {{ create_account_form.existing_cnib(id="existing_cnib", placeholder="B00000000", required=true, class="form-control") }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ create_account_form.existing_password.label }}
+                        {{ create_account_form.existing_password(id="existing_password", placeholder="mot de passe", required=true, class="form-control") }}
+                    </div >
+                    </div>
+                    <div class="form-group">
+                        {{ create_account_form.transaction_code.label }}
+                        {{ create_account_form.transaction_code(id="transaction_code", placeholder="1234", required=true, class="form-control") }}
+                    </div>
+
+                    <div style="margin-top: 1em;">
+                        {{ create_account_form.submit(class="btn-save-continue") }}
+                    </div>
+                </div>
+            </form>
+
+
+
+            <form class="register-form" method="POST" action="{{ url_for('auth.inscription') }}">
+                {{ register_form.hidden_tag() }}
+
+                <div class="form-row two-columns">
+                    <div class="form-group">
+                        {{ register_form.first_name.label }}
+                        {{ register_form.first_name(id="first_name", placeholder="prénom", required=true) }}
+                    </div>
+                    <div class="form-group">
+                        {{ register_form.last_name.label }}
+                        {{ register_form.last_name(id="last_name", placeholder="nom", required=true) }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ register_form.email.label }}
+                    {{ register_form.email(id="email", placeholder="email@exemple.com", required=true) }}
+                </div>
+
+                <div class="form-row two-columns">
+                    <div class="form-group">
+                        {{ register_form.gender.label }}
+                        {{ register_form.gender(id="gender") }}
+                    </div>
+                    <div class="form-group">
+                        {{ register_form.birthdate.label }}
+                        {{ register_form.birthdate(id="birthdate", required=true) }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ register_form.cnib.label }}
+                    {{ register_form.cnib(id="cnib", placeholder="B00000000", maxlength="9", required=true) }}
+                </div>
+
+                <div class="form-group">
+                    {{ register_form.password.label }}
+                    {{ register_form.password(id="password", placeholder="mot de passe", required=true) }}
+                </div>
+
+                <div class="form-group">
+                    {{ register_form.income_source.label }}
+                    {{ register_form.income_source(id="income_source", placeholder="source de revenue", required=true) }}
+                </div>
+
+                <div class="form-row two-columns">
+                    <div class="form-group">
+                        {{ register_form.code1.label }}
+                        {{ register_form.code1(id="code1", placeholder="1234", required=true) }}
+                    </div>
+                    <div class="form-group">
+                        {{ register_form.code2.label }}
+                        {{ register_form.code2(id="code2", placeholder="1234", required=true) }}
+                    </div>
+                </div>
+
+                {% if message %}
+                    <p class="greene">{{ message }}</p>
+                {% endif %}
+
+                <button type="submit" class="btn-save-continue">S'inscrire</button>
+            </form>
+
         </div>
+
+        <div class="card-back">
+            <a href="#" class="btn-save-continue3" onclick="toggleCard()">Créer un compte</a>
+            <h1 class="card-title">Connexion</h1>
+            <form class="login-form" method="POST" action="{{ url_for('auth.conexion') }}">
+                {{ login_form.hidden_tag() }}
+                <h2 class="form-section-title">Se connecter</h2>
+
+
+                <div class="form-group">
+                    {{ login_form.login_cnib.label }}
+                    {{ login_form.login_cnib(id="login_cnib", placeholder="B00000000", maxlength="9", required=true) }}
+                </div>
+
+                <div class="form-group">
+                    {{ login_form.login_password.label }}
+                    {{ login_form.login_password(id="login_password", placeholder="mot de passe", required=true) }}
+                </div>
+
+                <div class="form-group">
+                    {{ login_form.login_account_number.label }}
+                    {{ login_form.login_account_number(id="login_account_number", placeholder="ACC000000", required=true) }}
+                </div>
+
+                {% if message %}
+                    <p class=" greene">{{ message }}</p>
+                {% endif %}
+
+                <button type="submit" class="btn-save-continue">Se connecter</button>
+            </form>
+
+        </div>
+    </div>
 </div>
-    <script>
-        function toggleCard() {
-            document.querySelector('.card').classList.toggle('is-flipped');
-        }
-    </script>
+
+<script>
+    function toggleCard() {
+        document.querySelector('.card').classList.toggle('is-flipped');
+    }
+  const toggleCheckbox = document.getElementById("toggle-create-account");
+  const createFormDiv = document.getElementById("create-account-form");
+  const displaymess = document.getElementsByClassName("greene")[0];
+
+
+  toggleCheckbox.addEventListener("change", function () {
+    createFormDiv.style.display = this.checked ? "block" : "none";
+    displaymess.style.display = this.checked ? "block" : "none";
+  });
+
+</script>
 </body>
 </html>
